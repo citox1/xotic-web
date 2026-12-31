@@ -216,10 +216,30 @@ figure{margin:0}
 .fav[aria-pressed="true"] svg{fill:#fff}
 .crumbs{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:0 0 2rem;font-size:.82rem;color:var(--silver)}
 .crumbs li+li::before{content:"/";margin-right:.6rem}
-.article{max-width:780px}
+.article{max-width:720px;margin-inline:auto}
 .article h1{font-size:clamp(2.2rem,5.5vw,4.4rem)}
-.article h2{font-size:clamp(1.5rem,3vw,2rem);margin-top:2.8rem}
-.article p,.article li{color:var(--soft)}
+/* long-form reading: articles, about, hubs, tier lists, redemption help */
+.prose{font-size:clamp(1.03rem,1.2vw,1.12rem);line-height:1.82;max-width:68ch;overflow-wrap:break-word}
+.prose p,.prose li{color:var(--soft)}
+.prose ul{padding-left:1.2rem;margin:0 0 1.4rem}
+.prose li{margin-bottom:.55rem}
+.prose li::marker{color:var(--silver)}
+.prose h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;margin:3rem 0 1.1rem;padding-top:2rem;border-top:1px solid var(--line)}
+.prose h3{font-size:1.3rem;line-height:1.3;margin:1.8rem 0 .5rem}
+.prose h4{margin:1.2rem 0 .4rem}
+#redeemGuide,.prose [id]{scroll-margin-top:calc(var(--nav) + 1rem)}
+.prose a{text-underline-offset:3px}
+.steps{list-style:none;counter-reset:step;padding:0!important}
+.steps li{counter-increment:step;position:relative;padding:0 0 .4rem 3rem}
+.steps li::before{content:counter(step);position:absolute;left:0;top:-.1rem;font-family:var(--serif);font-size:2rem;color:var(--white)}
+.steps strong{display:block;color:var(--white)}
+.toc{border-block:1px solid var(--line);padding:1.2rem 0;margin:2rem 0}
+.toc p{margin:0 0 .7rem;font-weight:700;color:var(--white);font-size:.95rem}
+.defs{margin:0 0 1.4rem}
+.defs dt{color:var(--white);font-weight:700}
+.defs dd{margin:0 0 .8rem;color:var(--silver)}
+.placeholder{border:1px dashed var(--line);padding:1rem 1.2rem;color:var(--silver);font-size:.95rem;margin:1.4rem 0}
+.section-intro{margin-top:1rem}
 
 /* ============ 11. TIER LISTS ============ */
 .tier-row{display:grid;grid-template-columns:clamp(58px,10vw,150px) minmax(0,1fr);border-top:1px solid var(--line)}
@@ -242,7 +262,11 @@ figure{margin:0}
 .collapse{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility 0s .45s}
 .collapse>div{overflow:hidden;min-height:0}
 .collapse.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--ease)}
-.collapse .inner{padding:0 1.2rem 1.2rem;color:var(--silver);font-size:.92rem}
+.collapse .inner{padding:0 1.2rem 1.2rem;color:var(--silver);font-size:.95rem}
+.inner h4{margin:1rem 0 .3rem}
+.inner ul{margin:0;padding-left:1.1rem}
+.tier-about{padding:1rem 1.2rem;margin:0;color:var(--silver);font-size:.92rem;border-bottom:1px solid var(--line)}
+@media (max-width:600px){.tier-row{grid-template-columns:44px minmax(0,1fr)}.tier-letter{font-size:2.2rem}.rank button,.tier-about{padding-inline:.9rem}.collapse .inner{padding-inline:.9rem}}
 
 /* ============ 12. CODES, FAQ, CONTACT ============ */
 .code{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:1rem;align-items:center;border-top:1px solid var(--line);padding:1.3rem 0}
@@ -376,7 +400,7 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
       <p class="label fade">THE NEXT ERA OF ROBLOX GAMING</p>
       <h1 tabindex="-1"><span class="line"><span>PLAY BEYOND</span></span> <span class="line"><span>THE ORDINARY.</span></span></h1>
       <div class="hero-foot fade">
-        <p>Welcome to XOTIC. Discover new worlds, master the games you love and experience Roblox differently.</p>
+        <p>Welcome to XOTIC, a Roblox gaming publication in the making. Learn how to play smarter, see the reasoning behind each ranking and know what has been checked.</p>
         <div class="actions">
           <a class="btn solid" href="#/guides">Explore guides</a>
           <button class="btn" type="button" data-youtube>Watch XOTIC</button>
@@ -388,6 +412,7 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
 
   <div class="section wrap">
     <h2 class="reveal">WHAT DO YOU NEED?</h2>
+    <p class="lead section-intro reveal">Start with the problem in front of you. A guide walks you through it, a tier list helps you weigh your options, and the codes page shows how to redeem a reward and how far each entry has been checked.</p>
     <div class="paths">
       <a class="path glow reveal" href="#/guides">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4L60 32L32 60L4 32Z"/><path d="M32 16L48 32L32 48L16 32Z"/><path d="M32 4V60"/></svg>
@@ -399,7 +424,7 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
       </a>
       <a class="path glow reveal" href="#/codes">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 10L4 32L22 54M42 10L60 32L42 54M38 14L26 50"/></svg>
-        <div><h3>CODES</h3><p>Find and copy available Roblox game codes.</p></div>
+        <div><h3>CODES</h3><p>Find, copy and redeem Roblox game codes.</p></div>
       </a>
     </div>
   </div>
@@ -412,6 +437,7 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
         <button class="icon-btn" type="button" data-rail="1" aria-label="Scroll games right">&#8594;</button>
       </div>
     </div>
+    <p class="lead section-intro">Each game gets its own hub, so its guides, rankings and codes stay together. Choose a cover to see what we have planned. Details we haven't confirmed are labeled.</p>
     <div id="homeHub"></div>
   </div>
 
@@ -419,7 +445,17 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
     <div class="creator">
       <div class="reveal">
         <h2>MORE THAN<br>JUST A GAME.</h2>
-        <p class="lead">XOTIC is an upcoming Roblox gaming creator focused on entertaining gameplay, useful guides, creative challenges and memorable experiences.</p>
+        <div class="prose">
+          <p>XOTIC is an upcoming Roblox gaming creator focused on entertaining gameplay, useful guides, creative challenges and memorable experiences.</p>
+          <p>The idea is simple. Play the games properly, keep the moments worth watching, and write down what would help the next person. A great run makes a good video. Knowing why it worked makes a good guide.</p>
+          <p>We're at the beginning, so much of this site is still a frame waiting for tested material. We would rather show you an honest placeholder than fill a page with confident guesses.</p>
+          <h3>How to read our labels</h3>
+          <dl class="defs">
+            <dt>Verified</dt><dd>Checked against named sources, with the date of the check.</dd>
+            <dt>Demo</dt><dd>Shows the format or offers general advice. It hasn't been tested in that game.</dd>
+            <dt>Placeholder</dt><dd>Waiting for a reliable source.</dd>
+          </dl>
+        </div>
         <p class="lead" id="ytStatus"></p>
         <button class="btn" type="button" data-youtube id="ytBtn">YouTube</button>
       </div>
@@ -436,8 +472,8 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
 <section class="view" data-view="guides" aria-label="Guides">
   <div class="page wrap">
     <h1 tabindex="-1">GUIDES</h1>
-    <p class="lead">Search, filter and save strategies for later.</p>
-    <p class="notice">Every article here is a demonstration written to show the layout. None is verified game information.</p>
+    <p class="lead">Strategy explained from the ground up. Search by game or topic, and save the articles you want to return to.</p>
+    <p class="notice">Check the label on each article. <strong>Verified</strong> articles list their sources. <strong>Demo</strong> articles are general advice that has not been tested in that game.</p>
     <div class="filters">
       <div class="filter-row">
         <label><span class="sr">Search guides</span><input class="field" id="guideSearch" type="search" placeholder="Search guides" autocomplete="off"></label>
@@ -461,7 +497,7 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
 <section class="view" data-view="tiers" aria-label="Tier lists">
   <div class="page wrap">
     <h1 tabindex="-1">TIER LISTS</h1>
-    <p class="lead">Every placement comes with its reasoning.</p>
+    <p class="lead">A ranking is useful when you know why something sits where it does. Each list sets out its criteria, explains its tiers and admits what it cannot tell you.</p>
     <p class="notice">Demonstration rankings only. The entries are placeholders, not real units or items.</p>
     <div class="filters">
       <label><span class="sr">Search tier lists and entries</span><input class="field" id="tierSearch" type="search" placeholder="Search lists or entries" autocomplete="off"></label>
@@ -476,14 +512,16 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
 <section class="view" data-view="codes" aria-label="Codes">
   <div class="page wrap">
     <h1 tabindex="-1">CODES</h1>
-    <p class="lead">Pick a game, copy a code, redeem it inside the game.</p>
-    <p class="notice">This site has no live data. All codes below are made-up samples and will not redeem. Status labels only show how the categories look.</p>
+    <p class="lead">Pick a game, check the status, then copy. Redemption help is below the list.</p>
+    <p class="notice" id="codeNotice"></p>
+    <button type="button" class="btn small" data-jump="redeemGuide">How to redeem</button>
     <div class="filters">
       <label><span class="sr">Search codes</span><input class="field" id="codeSearch" type="search" placeholder="Search codes or rewards" autocomplete="off"></label>
       <div class="chips" id="codeGames" role="group" aria-label="Choose a game"></div>
       <div class="chips" id="codeStatus" role="group" aria-label="Filter by status"></div>
     </div>
     <div id="codeList" aria-live="polite"></div>
+    <div class="prose" id="redeemGuide"></div>
   </div>
 </section>
 
@@ -496,7 +534,7 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
         <button class="icon-btn" type="button" data-rail="1" aria-label="Scroll games right">&#8594;</button>
       </div>
     </div>
-    <p class="lead">These five games are examples. The final XOTIC lineup has not been announced.</p>
+    <p class="lead">One place for each game: what we plan to cover, what has been published and what still needs checking. These five are examples, and the final XOTIC lineup has not been announced.</p>
     <div id="pageHub"></div>
   </div>
 </section>
@@ -506,7 +544,7 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
 <section class="view" data-view="faq" aria-label="FAQ">
   <div class="page wrap">
     <h1 tabindex="-1">QUESTIONS</h1>
-    <p class="lead">The short answers about XOTIC.</p>
+    <p class="lead">What XOTIC is, what is real on this site so far and how to take part.</p>
     <div class="faq" id="faqList"></div>
   </div>
 </section>
@@ -514,7 +552,7 @@ footer>.wrap>svg{width:100%;height:auto;color:var(--soft);display:block;margin-b
 <section class="view" data-view="contact" aria-label="Contact">
   <div class="page wrap">
     <h1 tabindex="-1">CONTACT</h1>
-    <p class="lead">Guide suggestions, corrections and creator enquiries.</p>
+    <p class="lead">Tell us where you are stuck, point out something wrong or get in touch about working together.</p>
     <div id="contactBody"></div>
   </div>
 </section>
@@ -602,62 +640,191 @@ const CONFIG = {
    2. YOUR CONTENT  (edit these)
    ===================================================================== */
 // lastUpdated: use "2027-01-15" only after you have really checked something.
+// intro = paragraphs on the hub page. plans = what you intend to publish.
+// redeem: fill in steps + source (a link) + checked (date) once verified for that game.
+const noRedeem = () => ({ steps:[], source:"", checked:"" });
 const GAMES = [
-  { id:"jujutsu-zero",      name:"Jujutsu Zero",      lastUpdated:"", overview:"Example hub. Planned home for XOTIC's notes on builds, progression and challenges." },
-  { id:"blox-fruits",       name:"Blox Fruits",       lastUpdated:"", overview:"Example hub. Planned home for XOTIC's routes, fruit experiments and challenge runs." },
-  { id:"anime-expeditions", name:"Anime Expeditions", lastUpdated:"", overview:"Example hub. Planned home for XOTIC's team ideas and stage walkthroughs." },
-  { id:"slayer-2",          name:"Slayer 2",          lastUpdated:"", overview:"Example hub. Planned home for XOTIC's progression notes and boss attempts." },
-  { id:"broken-blade",      name:"Broken Blade",      lastUpdated:"", overview:"Example hub. Planned home for XOTIC's first impressions and practice drills." }
+  { id:"jujutsu-zero", name:"Jujutsu Zero", lastUpdated:"", redeem:noRedeem(),
+    overview:"The planned home for XOTIC's notes on builds, progression and challenge runs.",
+    intro:["XOTIC's Jujutsu Zero coverage will start with the questions that matter in your first few sessions: what to work on now, what can safely wait, and which choices deserve a second thought before you commit to them.",
+      "From there, the hub is meant to grow into build notes and challenge write-ups. We want each one to say what was tested, how it was tested and where it fell short, so you can judge whether the advice suits the way you play."],
+    plans:["A starting route for new players","Build notes that explain the trade-offs","Challenge attempts, including the ones that fail"] },
+  { id:"blox-fruits", name:"Blox Fruits", lastUpdated:"", redeem:noRedeem(),
+    overview:"The planned home for XOTIC's routes, fruit experiments and challenge runs.",
+    intro:["Good Blox Fruits advice depends heavily on where you are in the game. A tip that helps a veteran can be useless, or expensive, for someone who joined last week, so this hub will say who each guide is written for.",
+      "Expect route notes, side-by-side experiments and challenge runs with their rules stated up front. Game facts will appear once they have a source and a date attached."],
+    plans:["Progression routes labeled by stage","Side-by-side fruit experiments","Challenge runs with clear rules"] },
+  { id:"anime-expeditions", name:"Anime Expeditions", lastUpdated:"", redeem:noRedeem(),
+    overview:"The planned home for XOTIC's team ideas and stage walkthroughs.",
+    intro:["A strong team is easier to copy than to understand. Our aim for Anime Expeditions is to explain what each slot in a lineup is doing, so you can swap in what you own instead of chasing someone else's collection.",
+      "Stage walkthroughs will sit alongside those team notes. Where a clear depends on something rare, we intend to say so plainly and look for a more accessible option."],
+    plans:["Team ideas explained slot by slot","Stage walkthroughs","Lower-cost alternatives where they exist"] },
+  { id:"slayer-2", name:"Slayer 2", lastUpdated:"", redeem:noRedeem(),
+    overview:"The planned home for XOTIC's progression notes and boss attempts.",
+    intro:["This hub is for players who want to know why an attempt went wrong. The plan is to pair progression notes with boss runs that show the mistakes as clearly as the eventual win.",
+      "We'd rather publish a short, checked note than a long one built on guesses. Until something has been confirmed, you'll find it marked as a placeholder."],
+    plans:["Progression checklists","Boss attempt breakdowns","Notes on what changed after updates, with sources"] },
+  { id:"broken-blade", name:"Broken Blade", lastUpdated:"", redeem:noRedeem(),
+    overview:"The planned home for XOTIC's first impressions and practice drills.",
+    intro:["We're starting Broken Blade from the beginning, and the coverage should reflect that. First impressions will be presented as impressions: what felt clear, what was confusing and what we'd try next.",
+      "Practice drills will follow. Each one should target a single habit and be short enough to repeat before a normal session."],
+    plans:["Honest first impressions","Short practice drills","A beginner checklist once facts are confirmed"] }
 ];
 
-// body = list of [heading, paragraph]. Reading time is calculated for you.
+/* A guide is "verified" only with status:"verified" AND a date AND sources.
+   Any section you leave empty is simply not shown. Reading time is calculated. */
 const GUIDES = [
-  { slug:"first-hour", game:"jujutsu-zero", category:"Beginner", title:"Plan your first hour in a new game",
-    summary:"A simple routine for learning a game without feeling lost.",
-    body:[["Start with the basics","Before chasing rare rewards, find the settings menu, check the controls and look at the in-game tutorial or quest list. Knowing how to move, defend and reset your camera saves frustration later."],
-          ["Choose one goal","Pick a single target for the session, such as finishing one quest line or learning one boss pattern. A small goal makes progress easy to see."],
-          ["Write down what you learn","Keep a short note of where things are and what worked. Those notes can become your first real guide."]] },
-  { slug:"practice-loop", game:"blox-fruits", category:"Combat", title:"A practice loop for harder fights",
-    summary:"Improve one habit at a time instead of repeating the same mistake.",
-    body:[["Watch first","On the first attempts, focus on staying alive. Notice which attacks have a visible warning and which ones catch you out."],
-          ["Change one thing","Adjust only one part of your approach between attempts: distance, timing or equipment. If several things change at once, you cannot tell which one helped."],
-          ["Take a break","When attempts start feeling rushed, stop for a few minutes. Calm runs teach more than angry ones."]] },
-  { slug:"team-roles", game:"anime-expeditions", category:"Strategy", title:"Thinking in team roles",
-    summary:"A way to compare any team, whatever the units are called.",
-    body:[["Name the jobs","Most teams need something to deal damage, something to slow or control, and something that supports the others. Sort what you own into those jobs."],
-          ["Look for gaps","A team of strong damage dealers can still fail if nothing handles fast or grouped enemies."],
-          ["Test the change","Swap one member and replay the same stage so the comparison is fair."]] },
-  { slug:"resource-budget", game:"slayer-2", category:"Progression", title:"Spending resources without regret",
-    summary:"Questions to ask before using a rare item.",
-    body:[["Wait if you are unsure","If you don't know what an upgrade changes, find out before spending. Saved resources can still be used later; spent ones often can't be recovered."],
-          ["Check the date","Games change with updates. Advice written before a patch may no longer apply, so look for the date on any source."]] },
-  { slug:"account-safety", game:"broken-blade", category:"Safety", title:"Keep your account safe while hunting rewards",
-    summary:"Spot the common traps around free items and codes.",
-    body:[["Never share your password","A real game code is typed into the game itself. It never needs your password, cookie or a download."],
-          ["Skip free Robux offers","Sites and messages promising free Robux generators are scams. Close them."],
-          ["Turn on extra protection","Use a unique password and enable two-step verification in your account settings. If you are unsure, ask a parent or trusted adult."]] },
-  { slug:"record-clip", game:"blox-fruits", category:"Creator", title:"Turn a session into a short video",
-    summary:"Plan a clip before you press record.",
-    body:[["One clip, one idea","Decide what the viewer should get: a funny moment, a useful trick or a challenge result."],
-          ["Open with the payoff","Show the most interesting second early, then explain how you got there."],
-          ["Protect privacy","Hide chat and other players' names if the clip shows anything personal."]] }
+  { slug:"first-hour", game:"jujutsu-zero", category:"Beginner", status:"demo", updated:"", sources:[],
+    title:"Plan your first hour in a new game",
+    summary:"A calm routine for learning a game before you start chasing its rewards.",
+    intro:["The first hour of a new game is noisy. Menus compete for attention, other players are already doing things you don't understand, and it's tempting to follow whoever looks busiest.",
+      "A loose plan fixes most of that. You don't need a route or a spreadsheet, only an order for your attention: controls first, then goals, then rewards."],
+    how:[["Why the opening feels harder than it is", "A new game asks you to learn controls, menus, goals and etiquette at the same moment. Each one is manageable. Together they feel like too much, and the usual response is to click through everything and copy the nearest player. That gets you moving, but it leaves you unable to explain what you just did or repeat it later."], ["Attention is the thing to budget", "Give each part of the hour one job. The first stretch is for controls, when nothing is at stake. The middle is for one objective. The last few minutes are for notes. You will still get distracted, which is fine, because you'll have something to return to."], ["Curiosity still has a place", "A plan shouldn't stop you wandering. If something interesting appears, add it to your notes as a later goal. You keep the discovery without abandoning what you were doing."]],
+    requirements:["About an hour without rushing","Somewhere to take short notes, on paper or your phone","No purchases"],
+    steps:[["Check the settings","Look for camera sensitivity, control bindings and graphics options. Lower the graphics if movement stutters."],
+      ["Learn the basic actions","In a safe spot, practise moving, turning the camera and using whatever attack or defence you start with."],
+      ["Find the built-in help","Look for a tutorial, quest log, help menu or information board. Note anything you don't understand yet."],
+      ["Pick one goal","Choose something small and visible, such as finishing the first quest line."],
+      ["Review before leaving","Write down where you got to and the next thing you'd try."]],
+    tips:["Read a prompt fully before closing it.","Hold on to rare currency until you know what it does.","Watch experienced players, but ask why they do something before copying it."],
+    mistakes:["Spending starter resources in the first few minutes","Following several goals at once","Assuming a video about an older version still applies"],
+    faq:[["Should I follow a video from the start?","You can, but try ten minutes on your own first. Instructions make more sense once you recognise what they refer to."],
+      ["What if the game has no tutorial?","Work from small experiments: try one control or menu at a time and write down what it did."],["What should my notes include?", "Where your objective is, what you tried, what worked and one question you still have. Four short lines are enough."], ["Should I join other players immediately?", "If playing together is the point for you, do. Tell them you're new and ask them to explain, not just to carry you."]],
+    conclusion:["A good first hour ends with you knowing how to control your character and what you want to do next. Everything else can wait for the second.","Next session, read your notes before you touch anything. Two minutes of reminding yourself is cheaper than relearning, and it turns separate visits into steady progress."] },
+
+  { slug:"practice-loop", game:"blox-fruits", category:"Combat", status:"demo", updated:"", sources:[],
+    title:"A practice loop for harder fights",
+    summary:"Improve one habit at a time instead of replaying the same mistake.",
+    intro:["Losing a fight several times in a row usually produces one of two reactions: trying harder in exactly the same way, or changing everything at once. Neither tells you much.",
+      "A practice loop is a slower, more useful alternative. You observe, change one thing, test it and write down the result."],
+    how:[["Separate the result from the cause", "Winning or losing is the result. The cause is something smaller: standing too close, attacking during a warning, running out of healing early. A loop works because it moves your attention from the first to the second."], ["One variable, several tries", "Changing one thing keeps the comparison honest. Repeating it protects you from luck, since a single good run can happen with a bad idea and a single bad run can happen with a good one."], ["Build up in pieces", "A long fight is a chain of short ones. If only the final stretch gives you trouble, note what state you usually arrive in. The real fix may be earlier, such as saving a recovery option you've been spending out of habit."]],
+    requirements:["A fight you can retry","A setup you can keep the same between attempts","A few minutes to note what happened"],
+    steps:[["Survive and watch","Spend one or two attempts staying alive. Look for warnings before attacks: a movement, a sound or a marker."],
+      ["Name the failure","Finish this sentence: I lost because. Keep it specific, such as dodging too early."],
+      ["Change one thing","Adjust distance, timing or equipment, and leave the rest alone."],
+      ["Run it three times","Compare how far you got each time, not only whether you won."],
+      ["Keep or revert","If the change helped more than once, keep it and move to the next problem."]],
+    tips:["Record a clip if you can't tell what hit you.","Lower camera shake or effects if the game offers the setting.","Stop while you're still thinking clearly."],
+    mistakes:["Changing build and strategy between every attempt","Blaming lag without checking your connection","Practising only the part you're already good at"],
+    faq:[["How long should a session be?","Short enough that you're still noticing things. When you start pressing buttons out of frustration, take a break."],
+      ["What if nothing improves?","Recheck your explanation for the loss. You may be fixing the wrong problem, or you may need more progression first."],["Should I watch someone else clear it first?", "It helps once you've made a few attempts. You'll know which moment you're looking for and can see what they do differently there."], ["How do I know it's time to stop for the day?", "If you can no longer say why the last attempt failed, you've stopped collecting information."]],
+    conclusion:["Progress in a hard fight is often visible before the win arrives. Surviving longer, or losing for a new reason, both count.","Keep the note that describes your winning setup, including the date. When the fight changes or you return weeks later, you'll have a starting point instead of a memory."] },
+
+  { slug:"team-roles", game:"anime-expeditions", category:"Strategy", status:"demo", updated:"", sources:[],
+    title:"Thinking in team roles",
+    summary:"Compare lineups by the jobs they cover, whatever the units are called.",
+    intro:["It's easy to build a team out of your highest numbers. It's also a common way to end up with five members that are good at the same thing.",
+      "Thinking in roles gives you a different question to ask: which job is nobody doing?"],
+    how:[["Jobs before names", "A role describes what a team member does for the run. Damage removes threats. Control buys time. Support makes others better or keeps them going. Economy, where a game has it, pays for the rest. One member can do more than one of these, but it helps to name the job you rely on it for."], ["Coverage is about timing as well", "A team can own every role on paper and still fail because one arrives too late. Watch the run from the start and note when each job actually begins to happen."], ["Diagnose before you replace", "If enemies slip past, the problem could be damage, range, placement or slowing. Changing position is free, so try that before swapping a member out or spending on upgrades."]],
+    requirements:["A list of what you currently own","Each option's in-game description","One stage you can replay"],
+    steps:[["List your options","Write down what you can use today, not what you hope to get."],
+      ["Assign a main job","Give each one a single role: damage, control, support or economy, adjusting the list to fit the game."],
+      ["Find the gap","Notice which job is empty or covered only weakly."],
+      ["Swap one member","Change one slot and keep the others."],
+      ["Replay the same stage","Compare where the run struggled before and after."]],
+    tips:["Note the moment a run starts to fall apart. It often points to the missing role.","An accessible replacement you understand can beat a rare one you don't."],
+    mistakes:["Judging by damage numbers alone","Copying a lineup without its upgrades or timing","Changing several slots before testing"],
+    faq:[["Do I need one of every role?","No. Some content rewards a narrow focus. Use roles to spot problems, not as a fixed formula."],
+      ["What if I can't fill a role?","Change the order or placement of what you have, and note it as a priority for later."],["Is a team of rare options always stronger?", "Not necessarily. Cost, upgrades and how the roles fit together all matter, and you should test rather than assume."], ["How do I explain my team to someone else?", "List each member, its job and one replacement. That tells them what to preserve when they copy the idea."]],
+    conclusion:["Once you can say what each slot is for, changing your team stops being guesswork.","Keep one dependable lineup and experiment with a second. You'll always have something that works while you learn what else can."] },
+
+  { slug:"resource-budget", game:"slayer-2", category:"Progression", status:"demo", updated:"", sources:[],
+    title:"Spending resources without regret",
+    summary:"Questions to answer before you use something you can't easily get back.",
+    intro:["Regret usually comes from spending quickly: an item looked useful, the button was right there, and the better use turned up the next day.",
+      "A short pause is the whole method. Find out what the spend does, what else it could buy and how hard it would be to replace."],
+    how:[["Sort by how hard it is to replace", "Think in three groups. Easy resources come back through normal play. Slow ones need planning. Unknown ones are those you don't yet know how to earn again, and they deserve the most care."], ["Count the cost of waiting too", "Holding everything forever isn't a strategy. An upgrade that helps in every session pays you back each time you play, while an unused stockpile does nothing."], ["Real money needs a higher bar", "Before spending Robux, check exactly what you receive and whether it is permanent. If the account or the payment method isn't yours, ask first."]],
+    requirements:["The in-game description of the item or upgrade","A rough idea of how you earned the resource","Your current goal"],
+    steps:[["Read the whole description","Check for limits, expiry and whether the change can be reversed."],
+      ["List the alternatives","Note what else the same resource could be used for."],
+      ["Estimate replacement time","If you can't estimate it, treat the resource as rare."],
+      ["Match it to your goal","Spend when it moves you towards what you're working on now."]],
+    tips:["Look for the date on any advice. An update can change what is worth buying.","Sleep on large decisions."],
+    mistakes:["Spending because a timer or notification made it feel urgent","Trusting an undated ranking","Spending Robux without the account owner's permission"],
+    faq:[["Is saving always better?","No. An upgrade you use every session can be worth buying early. The aim is to choose on purpose."],["What if I've already spent badly?", "Note what happened and carry on. Most mistakes slow you down without ending anything."], ["How do I judge advice about what to buy?", "Look for a date, the writer's level and the goal they had in mind. Advice for a different goal can be right and still wrong for you."]],
+    conclusion:["You won't get every decision right. You can make sure the expensive ones were considered.","Write your current goal at the top of your notes. Most spending questions answer themselves when you can see it."] },
+
+  { slug:"testing-notes", game:"broken-blade", category:"Strategy", status:"demo", updated:"", sources:[],
+    title:"Test it before you recommend it",
+    summary:"How to turn a first impression into advice someone else can use.",
+    intro:["Saying something feels strong is a fine start. It isn't yet a recommendation, because nobody else knows what you compared it with or how you used it.","The difference matters because other people act on recommendations. They spend time, and sometimes currency, on the strength of what you said."],
+    how:[["Turn the feeling into a question", "Feeling strong could mean faster, safer, easier or simply more fun. Choose which one you mean. Each needs a different thing to be measured."], ["Record more than the winner", "Time taken, how often you failed and what nearly went wrong all help a reader decide. Two options can finish equally often while one demands far more concentration."], ["Separate what you saw from what you think", "Write observations first and your conclusion after them. A reader can then accept your results and still reach a different verdict for their own situation."]],
+    requirements:["Two options to compare","One repeatable task","A simple table with a row for each attempt"],
+    steps:[["Write the question","For example: which option clears this task more consistently for me?"],
+      ["Fix the conditions","Use the same task, level and support for both."],
+      ["Alternate attempts","Switching back and forth stops practice from favouring whichever you tried second."],
+      ["State the limits","Say how many attempts you made and what you didn't test."]],
+    tips:["Keep the bad runs in your notes.","Date everything."],
+    mistakes:["Calling something the best after one session","Leaving out your level or equipment"],
+    faq:[["How many attempts are enough?","There's no magic number. Run more when results are close, and always say how many you did."],["What if I only own one of the options?", "Describe it as experience with that one option. Don't rank it against something you haven't used."], ["Should I update old notes?", "Yes. Add a new dated entry and keep the old one, so the change is visible."]],
+    conclusion:["Advice with its limits attached is more useful than a confident verdict with none.","When you publish, lead with the conclusion, then show how you got it. Readers in a hurry get the answer, and careful ones can check your work."] },
+
+  { slug:"account-safety", game:"roblox", category:"Safety", status:"verified", updated:"2026-12-31",
+    sources:[
+      {title:"Roblox Help: Keep Your Account Safe", url:"https://en.help.roblox.com/hc/en-us/articles/203313380-Keep-Your-Account-Safe"},
+      {title:"Roblox Help: Add 2-Step Verification to Your Account", url:"https://en.help.roblox.com/hc/en-us/articles/212459863-Add-2-Step-Verification-to-Your-Account"},
+      {title:"Roblox Help: Free Robux or Subscription Generators", url:"https://en.help.roblox.com/hc/en-us/articles/204262550-Free-Robux-or-Subscription-Generators"}],
+    title:"Keep your Roblox account safe",
+    summary:"Set up 2-Step Verification and recognise the tricks built around free rewards.",
+    intro:["An account holds your items, your Robux and your progress, which is why people try to take it. Many attempts don't involve clever hacking at all. They ask you to hand over the key.",
+      "Ten minutes of setup closes off much of that risk."],
+    how:["2-Step Verification asks for a second check when someone signs in with your password. Roblox lists email codes, authenticator apps, security keys and approval from a second device, with one method active at a time. It recommends the authenticator app.",
+      "It doesn't cover every route in. Roblox notes that signing in with a passkey, and in some cases an emailed one-time code, bypasses 2-Step Verification, so protect your email account and devices too.",["Where the risk usually comes from", "A thief needs a way in: your password, a code, a cookie or a session on your device. Messages offering free items, pages that copy a login screen and downloads that promise extra features are all ways of asking for one of those."], ["If something has already happened", "Change your password from a device you trust, secure the email address on the account and turn on 2-Step Verification. Then follow Roblox's account recovery guidance or contact Roblox Support."]],
+    requirements:["A verified email address on your Roblox account","For the authenticator method, an app such as Google Authenticator, Microsoft Authenticator, Duo or Authy","A safe place for backup codes"],
+    steps:[["Verify your email","Add your own email address in account settings and confirm it. Don't add someone else's."],
+      ["Open the Security tab","Go to account settings (the gear on the website; in the mobile app, the three dots and then the gear), then choose Security."],
+      ["Turn on 2-Step Verification","Pick a method and follow the prompts."],
+      ["Save your backup codes","They are shown once and each works once. Without enough ways to recover, you may be locked out."],
+      ["Use a unique password","Don't reuse one from another site."]],
+    tips:["Enter login details only on roblox.com or the official Roblox apps.","Log out on shared computers.","If a sign-in approval appears that you didn't start, deny it and change your password.","If you're young or unsure, set this up with a parent or trusted adult."],
+    mistakes:["Sharing a password, cookie, verification code or backup code with anyone","Installing a browser extension that claims to add Roblox features. Roblox says it doesn't publish any","Screen sharing while signing in or viewing account details","Trusting a free Robux generator"],
+    faq:[["Will Roblox staff ask for my password?","No. Roblox says its employees will never ask for it."],
+      ["Are free Robux generators real?","No. Roblox calls these offers scams designed to steal accounts, information or items. Report them with Report Abuse."],
+      ["An experience is asking for my login. What now?","Leave it and report it."]],
+    conclusion:["Turn on the second check, keep your codes to yourself and treat urgency or free rewards as reasons to slow down."] },
+
+  { slug:"record-clip", game:"blox-fruits", category:"Creator", status:"demo", updated:"", sources:[],
+    title:"Turn a session into a short video",
+    summary:"Decide what the clip is about before you press record.",
+    intro:["Hours of footage don't make a video. A short clip works when a viewer understands, almost at once, what they're watching and why they should stay."],
+    how:[["The viewer arrives with no context", "You know what led to the moment. They don't. Give them just enough, such as the goal or the stakes in a single caption, then let the footage do the rest."], ["Editing is mostly removal", "Every second should show something new or set up what comes next. Walking, menus and a fourth near-identical attempt rarely do either."], ["Honesty keeps people watching twice", "A title and opening shot make a promise. Deliver it. If a moment was staged or took many attempts, don't present it as a lucky first try."]],
+    requirements:["A screen or game recorder","Basic trimming software","Permission from a parent or guardian if you need it to post online"],
+    steps:[["Write one sentence","Describe what the viewer will get."],
+      ["Record with room to spare","Capture a few seconds before and after the moment."],
+      ["Open on the payoff","Show the most interesting second early, then explain it."],
+      ["Cut the waiting","Remove menus, walking and repeated attempts that add nothing."],
+      ["Check the screen","Hide chat, names and anything personal before uploading."]],
+    tips:["Make captions large enough to read on a phone.","Watch it once with the sound off."],
+    mistakes:["A long introduction","A title that promises something the clip doesn't show","Using music you don't have permission to use"],
+    faq:[["How long should it be?","As long as the idea needs. If a section can go without confusing anyone, cut it."],["Do I need expensive software?", "No. Start with a basic recorder and editor you already have access to, and learn to cut well."], ["Who should check it before upload?", "If you're young, a parent or guardian. Follow the rules of the platform you post to, including its age requirements."]],
+    conclusion:["Make one clear clip, see where your own attention drifts, and fix that in the next.","Save the project file and your one-sentence idea. Comparing them after a few uploads shows you which kinds of moment you tell best."] }
 ];
 
+/* ---------------- Tier lists ---------------- */
 const TIER_NOTE = {
-  S:"Best fit for the sample criteria", A:"Strong with a small trade-off",
-  B:"Reliable all-round choice", C:"Useful in narrow situations", D:"Needs a specific reason to pick"
+  S:"The strongest fit for all three criteria. An S placement should be hard to argue against within the list's stated conditions, though it still isn't the right pick for every player.",
+  A:"Excellent, with one clear cost. These can match the top tier when that cost doesn't matter to you.",
+  B:"Dependable. Nothing here needs special conditions, and nothing stands far above the alternatives.",
+  C:"Situational. Worth using when you know the situation it suits and can expect to meet it.",
+  D:"Hard to justify under these criteria. That is a statement about the criteria, not a rule against enjoying it."
 };
+// Demonstration entries: the names are fictional.
+const SAMPLE_ENTRIES = [
+  ["S","Aurora","Does well on all three sample criteria.","In this example, Aurora is the pick that asks the least of the player and still helps the whole team.",["Easy to learn","Steady results","Useful in most lineups"],["Little room for advanced tricks"]],
+  ["A","Eclipse","Very consistent once learned.","Eclipse shows how a high ceiling and a slower start can keep an entry just outside the top.",["Reliable after practice","Rewards good timing"],["Harder for beginners"]],
+  ["A","Halo","Great with a team, weaker alone.","Halo's placement depends on having partners. A solo ranking could reasonably put it lower.",["Strong team value","Simple to use"],["Limited when playing alone"]],
+  ["B","Vector","A dependable middle option.","Vector is what you use while working towards something higher, and there's nothing wrong with keeping it.",["No major weak point","Works from the start"],["Rarely the best answer"]],
+  ["C","Ash","Good in one situation.","Ash is included to show a specialist. A real entry should name the situation and how it was tested.",["Excels at its niche"],["Poor general choice","Needs planning"]],
+  ["D","Static","Outclassed under these criteria.","A real D placement should say what would have to change for the entry to move up.",["May suit a self-imposed challenge"],["Inconsistent","Adds little to a team"]]
+];
 const makeTierList = (game, title, noun) => ({
-  id: game + "-sample", game, title,
+  id: game + "-sample", game, title, status:"demo", updated:"",
   criteria:"Sample criteria: ease of use, consistency and team value.",
-  entries:[
-    ["S", noun+" Aurora", "Does well on all three sample criteria.", "Example detail: explain the matchups where it shines and what a player needs before using it."],
-    ["A", noun+" Eclipse", "Very consistent, slightly harder to learn.", "Example detail: describe the trade-off that keeps it out of the top tier."],
-    ["A", noun+" Halo",    "Great team value, weaker alone.", "Example detail: list which partners help it most."],
-    ["B", noun+" Vector",  "A dependable middle option.", "Example detail: say when to replace it."],
-    ["C", noun+" Ash",     "Only strong in one situation.", "Example detail: name that situation and how you tested it."],
-    ["D", noun+" Static",  "Hard to justify under these criteria.", "Example detail: state what would need to change for it to move up."]
-  ]
+  intro:[`This page shows how an XOTIC ${noun.toLowerCase()} ranking will be laid out. The six names are fictional, so use it to judge the format and not to make a choice in game.`,
+    "A finished list will state the game version it was tested on, then explain each placement well enough for you to disagree with it."],
+  measures:[["Ease of use","How quickly a typical player can get a reasonable result."],["Consistency","How often it performs as expected across repeated attempts."],["Team value","What it adds for the people or units around it."]],
+  limits:["No real testing sits behind these placements.","A single ranking can't reflect every level, mode or play style.","Updates can change a real ranking, so always check its date."],
+  entries: SAMPLE_ENTRIES.map(([tier,name,...rest]) => [tier, noun+" "+name, ...rest])
 });
 const TIERLISTS = [
   makeTierList("jujutsu-zero","Technique ranking layout","Technique"),
@@ -667,24 +834,39 @@ const TIERLISTS = [
   makeTierList("broken-blade","Loadout ranking layout","Loadout")
 ];
 
-// status: "working", "expired" or "unverified".  checked: "" until you test it.
+/* ---------------- Codes ----------------
+   status: "working", "expired" or "unverified".  checked: "" until you test it.
+   For a real code, set sample:false. */
 const CODES = [
-  { game:"jujutsu-zero",      code:"SAMPLE-JZ-ONE",   reward:"Example reward", status:"working",    checked:"" },
-  { game:"jujutsu-zero",      code:"SAMPLE-JZ-OLD",   reward:"Example reward", status:"expired",    checked:"" },
-  { game:"blox-fruits",       code:"SAMPLE-BF-ONE",   reward:"Example reward", status:"working",    checked:"" },
-  { game:"blox-fruits",       code:"SAMPLE-BF-NEW",   reward:"Example reward", status:"unverified", checked:"" },
-  { game:"anime-expeditions", code:"SAMPLE-AE-NEW",   reward:"Example reward", status:"unverified", checked:"" },
-  { game:"slayer-2",          code:"SAMPLE-S2-OLD",   reward:"Example reward", status:"expired",    checked:"" }
+  { game:"jujutsu-zero",      code:"SAMPLE-JZ-ONE", reward:"Example reward", status:"working",    checked:"", sample:true },
+  { game:"jujutsu-zero",      code:"SAMPLE-JZ-OLD", reward:"Example reward", status:"expired",    checked:"", sample:true },
+  { game:"blox-fruits",       code:"SAMPLE-BF-ONE", reward:"Example reward", status:"working",    checked:"", sample:true },
+  { game:"blox-fruits",       code:"SAMPLE-BF-NEW", reward:"Example reward", status:"unverified", checked:"", sample:true },
+  { game:"anime-expeditions", code:"SAMPLE-AE-NEW", reward:"Example reward", status:"unverified", checked:"", sample:true },
+  { game:"slayer-2",          code:"SAMPLE-S2-OLD", reward:"Example reward", status:"expired",    checked:"", sample:true }
 ];
 
+/* ---------------- FAQ ----------------
+   short = what Ask Xotic replies with.  full = paragraphs on the FAQ page. */
 const hasSocial = () => Object.values(CONFIG.social).some(Boolean);
+const faq = (id, q, short, ...more) => ({ id, q, short, full:[short, ...more] });
 const FAQS = [
-  ["Who is XOTIC?", "XOTIC is an upcoming Roblox gaming creator focused on entertaining gameplay, useful guides, creative challenges and memorable experiences."],
-  ["What games will XOTIC cover?", "The final lineup hasn't been announced. Jujutsu Zero, Blox Fruits, Anime Expeditions, Slayer 2 and Broken Blade appear here as examples."],
-  ["When will the YouTube channel launch?", CONFIG.youtubeUrl ? "The channel is linked from this site. Use the Watch XOTIC button." : "No launch date has been announced yet."],
-  ["How often will guides be updated?", "No update schedule has been promised. Check the date on a guide when one is shown, and treat undated demo content as a placeholder."],
-  ["How can I join the community?", hasSocial() ? "Use the official links on the Community page." : "Official community links haven't been published yet. They will appear on the Community page."],
-  ["How can I suggest a guide?", CONFIG.email ? "Email your idea to " + CONFIG.email + "." : "A contact address hasn't been published yet. It will appear on the Contact page."]
+  faq("who","Who is XOTIC?","XOTIC is an upcoming Roblox gaming creator, with this site as its written home.",
+    "The focus is entertaining gameplay, useful guides, creative challenges and memorable sessions. The channel and the publication are both at the start, so you won't find claims here about a history we don't have."),
+  faq("games","What games will XOTIC cover?","The final lineup hasn't been announced.",
+    "Jujutsu Zero, Blox Fruits, Anime Expeditions, Slayer 2 and Broken Blade appear as example hubs. They show how coverage will be organised and aren't a promised schedule."),
+  faq("launch","When will the YouTube channel launch?", CONFIG.youtubeUrl ? "The channel is linked from this site. Use the Watch XOTIC button." : "No launch date has been announced yet.",
+    "Official news will appear here. Treat a date you see elsewhere with caution unless XOTIC has published it."),
+  faq("updates","How often will guides be updated?","No update schedule has been promised.",
+    "Where a guide has been checked against sources, it shows the date of that check. An undated demo article should be read as general advice, not as current game information."),
+  faq("real","Are the codes and rankings on this site real?","Anything marked sample or demo is made up to show the layout.",
+    "Sample codes won't redeem and demo rankings use fictional names. A guide is marked verified only when it lists its sources and the date they were checked."),
+  faq("join","How can I join the community?", hasSocial() ? "Use the official links on the Community page." : "Official community links haven't been published yet.",
+    "When they exist, the Community page is where you'll find them. Don't share account details with anyone who says they represent XOTIC."),
+  faq("suggest","How can I suggest a guide?", CONFIG.email ? "Email your idea to " + CONFIG.email + "." : "A contact address hasn't been published yet. It will appear on the Contact page.",
+    "A helpful suggestion names the game, describes where you're stuck and says what you've already tried."),
+  faq("official","Is XOTIC connected to Roblox?","No. XOTIC is an independent fan project.",
+    "It isn't affiliated with or endorsed by Roblox Corporation or any game developer. Game names belong to their owners.")
 ];
 
 /* =====================================================================
@@ -693,8 +875,14 @@ const FAQS = [
 const $  = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const gameName = id => (GAMES.find(g => g.id === id) || {name:id}).name;
-const minutes = g => Math.max(1, Math.ceil((g.summary + g.body.flat().join(" ")).split(/\s+/).length / 220));
+const gameName = id => id === "roblox" ? "All of Roblox" : (GAMES.find(g => g.id === id) || {name:id}).name;
+const guideText = g => [g.summary, g.intro, g.how, g.requirements, g.steps, g.tips, g.mistakes, g.faq, g.conclusion].flat(3).filter(Boolean).join(" ");
+const minutes = g => Math.max(1, Math.ceil(guideText(g).split(/\s+/).length / 220));
+const isVerified = g => g.status === "verified" && !!g.updated && g.sources.length > 0;
+const formatDate = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric", timeZone:"UTC" });
+// A paragraph is "text". A paragraph with a subheading is ["Subheading", "text"].
+const paras = list => (list || []).map(p => Array.isArray(p) ? `<h3>${esc(p[0])}</h3><p>${esc(p[1])}</p>` : `<p>${esc(p)}</p>`).join("");
+const bullets = list => list && list.length ? `<ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
 const safeUrl = u => /^https?:\/\//i.test(u) ? u : "";
 
 // localStorage can be blocked (private mode), so every call is protected.
@@ -771,21 +959,21 @@ function renderGuides(){
     (s.game === "all" || g.game === s.game) &&
     (s.cat === "all" || g.category === s.cat) &&
     (!s.saved || favorites.includes(g.slug)) &&
-    (g.title + g.summary + g.category + gameName(g.game) + g.body.flat().join(" ")).toLowerCase().includes(q));
+    [g.title, g.category, gameName(g.game), guideText(g)].join(" ").toLowerCase().includes(q));
   const sorters = {
     az:(a,b) => a.title.localeCompare(b.title),
     short:(a,b) => minutes(a)-minutes(b) || a.title.length-b.title.length,
-    long:(a,b) => minutes(b)-minutes(a) || b.body.length-a.body.length,
+    long:(a,b) => minutes(b)-minutes(a) || guideText(b).length-guideText(a).length,
     saved:(a,b) => favorites.includes(b.slug) - favorites.includes(a.slug)
   };
   if (sorters[s.sort]) list.sort(sorters[s.sort]);
-  $("#guideCount").textContent = `${list.length} of ${GUIDES.length} demo guides`;
+  $("#guideCount").textContent = `${list.length} of ${GUIDES.length} guides`;
   $("#guideList").innerHTML = list.map(g => `
     <article class="card">
       ${favButton(g)}
       <a href="#/guides/${g.slug}">
         <div class="art">${art(g.slug)}</div>
-        <div class="meta"><span class="tag demo">Demo</span><span>${esc(gameName(g.game))}</span></div>
+        <div class="meta"><span class="tag ${isVerified(g) ? "" : "demo"}">${isVerified(g) ? "Verified" : "Demo"}</span><span>${esc(gameName(g.game))}</span></div>
         <h3 style="margin-top:.8rem">${esc(g.title)}</h3>
         <p>${esc(g.summary)}</p>
         <div class="meta"><span class="tag">${esc(g.category)}</span><span>${minutes(g)} min read</span></div>
@@ -800,20 +988,41 @@ const crumbs = items => `<nav aria-label="Breadcrumb"><ol class="crumbs">${items
 function renderArticle(slug){
   const g = GUIDES.find(x => x.slug === slug);
   if (!g) return false;
-  const related = GUIDES.filter(x => x !== g).slice(0,3);
+  const verified = isVerified(g);
+  const related = GUIDES.filter(x => x !== g).sort((a,b) => (b.game === g.game) - (a.game === g.game)).slice(0,3);
+  // [id, heading, content]. Empty sections are skipped.
+  const sections = [
+    ["intro", "Introduction", paras(g.intro)],
+    ["how", "How it works", paras(g.how)],
+    ["need", "Requirements", bullets(g.requirements)],
+    ["steps", "Step by step", g.steps?.length ? `<ol class="steps">${g.steps.map(([t,d]) => `<li><strong>${esc(t)}</strong>${esc(d)}</li>`).join("")}</ol>` : ""],
+    ["tips", "Useful tips", bullets(g.tips)],
+    ["mistakes", "Common mistakes", bullets(g.mistakes)],
+    ["faq", "Frequently asked questions", (g.faq || []).map(([q,a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")],
+    ["end", "Conclusion", paras(g.conclusion)],
+    ["sources", "Sources and updates", `<p>${g.updated ? "Last checked: " + formatDate(g.updated) + "." : "Not dated. This article has not been checked against game sources."}</p>` +
+      (g.sources.length ? `<ul>${g.sources.map(x => `<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join("")}</ul>` : `<p class="placeholder">No sources added yet.</p>`)]
+  ].filter(x => x[2]);
+  const gameLink = GAMES.some(x => x.id === g.game) ? `<a href="#/hubs/${g.game}">${esc(gameName(g.game))}</a>` : `<span>${esc(gameName(g.game))}</span>`;
   $("#articleBody").innerHTML = `
     <article class="article">
       ${crumbs([["Home","#/"],["Guides","#/guides"],[g.title]])}
       <h1 tabindex="-1">${esc(g.title)}</h1>
-      <div class="meta" style="margin-bottom:2rem">
-        <span class="tag demo">Demonstration article</span><a href="#/hubs/${g.game}">${esc(gameName(g.game))}</a>
+      <p class="lead">${esc(g.summary)}</p>
+      <div class="meta" style="margin-bottom:1.5rem">
+        <span class="tag ${verified ? "" : "demo"}">${verified ? "Verified platform information" : "Demonstration article"}</span>${gameLink}
         <span>${esc(g.category)}</span><span>${minutes(g)} min read</span>${favButton(g,"")}
       </div>
-      <p class="notice">This is general sample advice to show the article layout. It is not tested information about ${esc(gameName(g.game))}.</p>
-      <p class="lead">${esc(g.summary)}</p>
-      ${g.body.map(([h,p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join("")}
-      <h2>Keep reading</h2>
-      <ul class="list">${related.map(r => `<li><a href="#/guides/${r.slug}">${esc(r.title)}</a></li>`).join("")}</ul>
+      <p class="notice">${verified
+        ? "Checked against the official sources listed at the end. Menus and features can change after that date."
+        : "General advice, written to show the article format. It has not been tested in " + esc(gameName(g.game)) + " and makes no claims about how that game works."}</p>
+      <nav class="toc" aria-label="In this article"><p>In this article</p><div class="chips">${sections.map(([id,title]) =>
+        `<button type="button" class="chip" data-jump="sec-${id}">${title}</button>`).join("")}</div></nav>
+      <div class="prose">
+        ${sections.map(([id,title,html]) => `<section><h2 id="sec-${id}" tabindex="-1">${title}</h2>${html}</section>`).join("")}
+        <h2>Keep reading</h2>
+        <ul class="list" style="padding:0">${related.map(r => `<li><a href="#/guides/${r.slug}">${esc(r.title)}</a></li>`).join("")}</ul>
+      </div>
     </article>`;
   return true;
 }
@@ -843,7 +1052,13 @@ function renderTier(id){
     ${crumbs([["Home","#/"],["Tier Lists","#/tiers"],[t.title]])}
     <h1 tabindex="-1">${esc(t.title)}</h1>
     <p class="meta"><span class="tag demo">Demonstration ranking</span><a href="#/hubs/${t.game}">${esc(gameName(t.game))}</a></p>
-    <p class="notice">${esc(t.criteria)} These placeholders do not rank anything that exists in the game.</p>
+    <p class="notice">Demonstration only. These fictional entries do not rank anything that exists in the game.</p>
+    <div class="prose" style="margin-bottom:2.5rem">
+      <h2>Introduction</h2>${paras(t.intro)}
+      <h2>Ranking criteria</h2>
+      <dl class="defs">${t.measures.map(([n,d]) => `<dt>${esc(n)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>
+      <h2>The ranking</h2><p>Open an entry to read its reasoning, strengths and weaknesses.</p>
+    </div>
     <div class="filter-row" style="margin-bottom:2rem">
       <input class="field" id="entrySearch" type="search" placeholder="Search this list" aria-label="Search this list">
       <button type="button" class="chip" id="expandAll" aria-pressed="false">Expand all</button>
@@ -852,16 +1067,20 @@ function renderTier(id){
       const rows = t.entries.filter(e => e[0] === tier);
       return !rows.length ? "" : `<section class="tier-row tier-${tier}" aria-label="${tier} tier">
         <div class="tier-letter">${tier}</div>
-        <div>${rows.map(([,name,why,detail]) => `
+        <div><p class="tier-about">${esc(TIER_NOTE[tier])}</p>${rows.map(([,name,why,detail,good,bad]) => `
           <div class="rank" data-name="${esc((name+" "+why).toLowerCase())}">
             <button type="button" aria-expanded="false">
               <span><strong>${esc(name)}</strong><small>${esc(why)}</small></span><i class="plus" aria-hidden="true"></i>
             </button>
-            <div class="collapse"><div><div class="inner">${esc(TIER_NOTE[tier])}. ${esc(detail)}</div></div></div>
+            <div class="collapse"><div><div class="inner">${esc(detail)}<h4>Strengths</h4>${bullets(good)}<h4>Weaknesses</h4>${bullets(bad)}</div></div></div>
           </div>`).join("")}
         </div></section>`;
     }).join("")}
-    <p class="empty" id="noEntry" hidden>No entries match your search.</p>`;
+    <p class="empty" id="noEntry" hidden>No entries match your search.</p>
+    <div class="prose">
+      <h2>Important limitations</h2>${bullets(t.limits)}
+      <h2>Last updated</h2><p>${t.status === "verified" && t.updated ? formatDate(t.updated) : "No verified date. This list has not been tested."}</p>
+    </div>`;
 
   const body = $("#tierBody");
   $("#entrySearch").oninput = e => {
@@ -895,10 +1114,51 @@ function renderCodes(){
   const labels = { working:"Working", expired:"Expired", unverified:"Unverified" };
   $("#codeList").innerHTML = list.map(c => `
     <div class="code ${c.status}">
-      <div><code>${esc(c.code)}</code><div class="meta"><span class="tag demo">Sample, not real</span><span>${esc(gameName(c.game))}</span></div></div>
-      <div class="meta"><span class="tag">${labels[c.status]} (example)</span><span>${esc(c.reward)}</span><span>Last checked: ${c.checked ? esc(c.checked) : "never"}</span></div>
-      <button type="button" class="btn small" data-copy="${esc(c.code)}" aria-label="Copy code ${esc(c.code)}">Copy</button>
+      <div><code>${esc(c.code)}</code><div class="meta">${c.sample ? '<span class="tag demo">Sample, not real</span>' : ""}<span>${esc(gameName(c.game))}</span></div></div>
+      <div class="meta"><span class="tag">${labels[c.status]}${c.sample ? " (example)" : ""}</span><span>${esc(c.reward)}</span><span>Last checked: ${c.checked ? formatDate(c.checked) : "never"}</span></div>
+      <button type="button" class="btn small" data-copy="${esc(c.code)}" data-msg="Copied ${esc(c.code)}${c.sample ? " (sample code)" : ""}" aria-label="Copy code ${esc(c.code)}">Copy</button>
     </div>`).join("") || `<div class="empty">No codes here yet. Try another game or status.</div>`;
+  const samples = CODES.filter(c => c.sample).length;
+  $("#codeNotice").textContent = samples === CODES.length
+    ? "This site has no live data. Every code here is a made-up sample that will not redeem, and the status labels only show how the categories look."
+    : "Status reflects the last check shown on each code, not a live test." + (samples ? " Entries marked sample are made up." : "");
+  renderRedeem();
+}
+
+function renderRedeem(){
+  const g = GAMES.find(x => x.id === codeState.game);
+  const r = g?.redeem;
+  const own = !g ? `<p class="placeholder">Choose a game above to see its redemption notes.</p>`
+    : r.steps.length && r.source && r.checked
+      ? `<ol class="steps">${r.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p>Checked ${formatDate(r.checked)}. <a href="${esc(safeUrl(r.source))}" target="_blank" rel="noopener noreferrer">Source</a></p>`
+      : `<p class="placeholder">Placeholder: we have not verified where ${esc(g.name)} accepts codes, or whether it currently offers them. Check the developer's official channels.</p>`;
+  $("#redeemGuide").innerHTML = `
+    <h2 tabindex="-1">How to redeem a code</h2>
+    <p>There are two different kinds of code, and they are entered in different places. A promo code is redeemed on the Roblox website. A game code belongs to one experience and is normally entered inside it.</p>
+    <h3>Roblox promo codes</h3>
+    <ol class="steps">
+      <li>Log in to the account that should receive the reward.</li>
+      <li>Go to <a href="https://www.roblox.com/redeem" target="_blank" rel="noopener noreferrer">roblox.com/redeem</a>.</li>
+      <li>Type the code into the box and select Redeem.</li>
+      <li>Wait for the success message. The reward depends on the code and may be credit, Robux or an item.</li>
+    </ol>
+    <p>Verified 31 December 2026 against <a href="https://en.help.roblox.com/hc/en-us/articles/360029650831-How-Do-I-Redeem-a-Promo-Code" target="_blank" rel="noopener noreferrer">Roblox Help</a>.</p>
+    <h3>${g ? esc(g.name) + " game codes" : "Game codes"}</h3>
+    ${own}
+    <h3>If a code doesn't work</h3>
+    <ul>
+      <li>Check you are signed in to the right account.</li>
+      <li>Paste the code again and remove any spaces at either end.</li>
+      <li>Consider whether it has expired. Limited-time codes stop working after their window.</li>
+      <li>For an item code, look in your inventory in case you already own it.</li>
+    </ul>
+    <h3>What the statuses mean</h3>
+    <dl class="defs">
+      <dt>Working</dt><dd>Redeemed successfully on the date shown. It may have expired since.</dd>
+      <dt>Expired</dt><dd>No longer accepted when last checked.</dd>
+      <dt>Unverified</dt><dd>Reported or listed, but not tested by us.</dd>
+    </dl>
+    <p class="placeholder">A code never needs your password, cookie, verification code or a download. Close any page that asks for them.</p>`;
 }
 
 /* =====================================================================
@@ -923,18 +1183,21 @@ function selectGame(id){
   store.set("game", id);
   const g = GAMES.find(x => x.id === id);
   const items = (list, make, none) => list.length ? `<ul class="list">${list.map(x => `<li>${make(x)}</li>`).join("")}</ul>` : `<p class="fine">${none}</p>`;
-  const html = `
+  const about = `<div class="prose">${paras(g.intro)}<h4>What we plan to publish</h4>${bullets(g.plans)}
+    <p class="placeholder">Placeholder: an overview of how ${esc(g.name)} plays, its current update and official links will be added once reliable sources are supplied.</p></div>`;
+  const panel = full => `
     <div class="hub-panel">
       <h3>${esc(g.name)}</h3>
       <p class="lead">${esc(g.overview)}</p>
       <div class="meta"><span class="tag demo">Example content</span><span>Last updated: ${g.lastUpdated ? esc(g.lastUpdated) : "no verified data yet"}</span></div>
+      <div style="margin-top:1.5rem">${full ? about : `<p><a href="#/hubs/${g.id}">Read the full ${esc(g.name)} introduction</a></p>`}</div>
       <div class="hub-grid">
-        <div><h4>Guides</h4>${items(GUIDES.filter(x => x.game===id), x => `<a href="#/guides/${x.slug}">${esc(x.title)}</a>`, "No guides yet.")}</div>
+        <div><h4>Guides</h4>${items(GUIDES.filter(x => x.game===id), x => `<a href="#/guides/${x.slug}">${esc(x.title)}${isVerified(x) ? "" : " (demo)"}</a>`, "No guides yet.")}</div>
         <div><h4>Tier lists</h4>${items(TIERLISTS.filter(x => x.game===id), x => `<a href="#/tiers/${x.id}">${esc(x.title)} (demo)</a>`, "No tier lists yet.")}</div>
-        <div><h4>Codes</h4>${items(CODES.filter(x => x.game===id), x => `<a href="#/codes/${x.game}">${esc(x.code)} (sample)</a>`, "No codes listed yet.")}</div>
+        <div><h4>Codes</h4>${items(CODES.filter(x => x.game===id), x => `<a href="#/codes/${x.game}">${esc(x.code)}${x.sample ? " (sample)" : ""}</a>`, "No codes listed yet.")}</div>
       </div>
     </div>`;
-  $$(".hub-slot").forEach(s => s.innerHTML = html);
+  $$(".hub-slot").forEach(s => s.innerHTML = panel(!!s.closest("#pageHub")));
   $$("[data-game]").forEach(b => b.setAttribute("aria-pressed", b.dataset.game === id));
 }
 
@@ -950,7 +1213,15 @@ function communityMarkup(level){
     <div class="wrap">
       <h${level} tabindex="-1" class="reveal">EVERY GAME<br>HAS A STORY.</h${level}>
       <div class="end reveal">
-        <p class="lead">Share the clutch moments, the failed attempts and the ideas you want to see next. XOTIC is just getting started, and there is room for yours.</p>
+        <div class="prose">
+          <p>Every player has a run they still talk about: the boss that fell with a sliver of health left, or the plan that collapsed in the first ten seconds. XOTIC wants room for both.</p>
+          <p>A community here should make people better at the games and pleasant to play them with. That starts early, with the ideas you send and the habits we set.</p>
+          ${level === 1 ? `
+          <h3>Worth sharing</h3>
+          <ul><li>A question you couldn't find a clear answer to</li><li>A strategy, with what you used and how often it worked</li><li>A correction, with a source we can check</li><li>A challenge you'd like to see attempted</li></ul>
+          <h3>Ground rules</h3>
+          <ul><li>Be patient with new players.</li><li>Keep personal information private, yours and other people's.</li><li>No scams, account trading or exploit links.</li><li>Say when you are guessing.</li></ul>` : ""}
+        </div>
         ${links.length
           ? `<div class="actions">${links.map(([n,u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join("")}</div>`
           : `<p class="fine">Official community links are coming soon. Be careful with anyone claiming to run a XOTIC server before links appear here.</p>
@@ -964,18 +1235,27 @@ function renderStatic(){
   $("#homeCommunity").innerHTML = communityMarkup(2);
   $("#communityPage").innerHTML = communityMarkup(1);
 
-  $("#faqList").innerHTML = FAQS.map(([q,a],i) => `
+  $("#faqList").innerHTML = FAQS.map(({q,full},i) => `
     <div class="faq-item">
       <h2><button type="button" id="q${i}" aria-expanded="false" aria-controls="a${i}"><span>${esc(q)}</span><i class="plus" aria-hidden="true"></i></button></h2>
-      <div class="collapse" id="a${i}" role="region" aria-labelledby="q${i}"><div><div class="inner">${esc(a)}</div></div></div>
+      <div class="collapse" id="a${i}" role="region" aria-labelledby="q${i}"><div><div class="inner prose">${paras(full)}</div></div></div>
     </div>`).join("");
 
-  $("#contactBody").innerHTML = CONFIG.email
-    ? `<a class="big-mail" href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>
-       <div class="actions"><a class="btn solid" href="mailto:${esc(CONFIG.email)}">Write an email</a>
-       <button type="button" class="btn" data-copy="${esc(CONFIG.email)}" data-msg="Email address copied">Copy address</button></div>`
-    : `<p class="big-mail">Email coming soon.</p><p class="lead">No contact address has been published yet.</p>
-       <div class="actions"><a class="btn" href="#/faq">Read the FAQ</a></div>`;
+  const topics = [
+    ["Suggest a guide", "Name the game, describe where you are stuck and tell us what you have tried. A specific problem makes a better article than a broad topic.", "Guide suggestion"],
+    ["Report a correction", "Send the page, the line that is wrong and a source we can check. A screenshot with the date helps.", "Correction"],
+    ["Creator enquiries", "Say who you are, what you have in mind and when you hope to do it. Please include links to your own work.", "Creator enquiry"]
+  ];
+  const mail = CONFIG.email;
+  $("#contactBody").innerHTML = (mail
+    ? `<a class="big-mail" href="mailto:${esc(mail)}">${esc(mail)}</a>
+       <div class="actions"><a class="btn solid" href="mailto:${esc(mail)}">Write an email</a>
+       <button type="button" class="btn" data-copy="${esc(mail)}" data-msg="Email address copied">Copy address</button></div>`
+    : `<p class="big-mail">Email coming soon.</p><p class="lead">No contact address has been published yet. Here is what to have ready when it is.</p>`) +
+    `<div class="prose">${topics.map(([h,text,subject]) => `<h2>${h}</h2><p>${text}</p>` +
+      (mail ? `<p><a href="mailto:${esc(mail)}?subject=${encodeURIComponent(subject)}">Email about this</a></p>` : "")).join("")}
+      <p class="placeholder">Never send a password, verification code or account cookie. We will not need them.</p>
+      <p><a href="#/faq">Read the FAQ</a></p></div>`;
 
   const live = safeUrl(CONFIG.youtubeUrl);
   $("#ytStatus").textContent = live ? "New videos live on YouTube." : "The YouTube channel is coming soon.";
@@ -992,11 +1272,11 @@ function openYouTube(){
    9. SITE SEARCH
    ===================================================================== */
 const INDEX = [
-  ...GUIDES.map(g => ({ type:"Guide", title:g.title, url:"#/guides/"+g.slug, text:[g.summary,g.category,gameName(g.game),...g.body.flat()].join(" ") })),
+  ...GUIDES.map(g => ({ type:"Guide", title:g.title, url:"#/guides/"+g.slug, text:[g.category,gameName(g.game),guideText(g)].join(" ") })),
   ...TIERLISTS.map(t => ({ type:"Tier list", title:`${gameName(t.game)}: ${t.title}`, url:"#/tiers/"+t.id, text:t.entries.map(e => e[1]).join(" ") })),
-  ...GAMES.map(g => ({ type:"Game hub", title:g.name, url:"#/hubs/"+g.id, text:g.overview })),
-  ...CODES.map(c => ({ type:"Sample code", title:c.code, url:"#/codes/"+c.game, text:gameName(c.game)+" "+c.reward+" "+c.status })),
-  ...FAQS.map(([q,a]) => ({ type:"FAQ", title:q, url:"#/faq", text:a })),
+  ...GAMES.map(g => ({ type:"Game hub", title:g.name, url:"#/hubs/"+g.id, text:[g.overview, ...g.intro].join(" ") })),
+  ...CODES.map(c => ({ type:c.sample ? "Sample code" : "Code", title:c.code, url:"#/codes/"+c.game, text:gameName(c.game)+" "+c.reward+" "+c.status })),
+  ...FAQS.map(f => ({ type:"FAQ", title:f.q, url:"#/faq", text:f.full.join(" ") })),
   { type:"Page", title:"Community", url:"#/community", text:"social discord join" },
   { type:"Page", title:"Contact", url:"#/contact", text:"email suggest" }
 ];
@@ -1036,9 +1316,10 @@ function answer(question){
   if (/(are you|you an?) .*(ai|bot|human|real)/.test(q)) return { text:"I'm not an AI or a person. I'm a small search helper that looks through this site's stored text.", links:[] };
 
   const game = GAMES.find(g => q.includes(g.name.toLowerCase()) || q.includes(g.id));
+  if (/redeem/.test(q)) return { text:"Roblox promo codes are redeemed at roblox.com/redeem. Game codes are normally entered inside the game, and I have no verified steps for the example games yet.", links:[link("Redemption help", "#/codes" + (game ? "/"+game.id : ""))] };
   if (/\bcodes?\b/.test(q)){
-    const n = CODES.filter(c => !game || c.game === game.id).length;
-    return { text: n ? `I have ${n} sample code${n>1?"s":""}${game ? " for "+game.name : ""}. They are made up for demonstration and will not redeem. I can't check live codes.`
+    const found = CODES.filter(c => !game || c.game === game.id), n = found.length;
+    return { text: n ? `I have ${n} stored code${n>1?"s":""}${game ? " for "+game.name : ""}. ${found.every(c => c.sample) ? "They are made-up samples and will not redeem. " : "Check each status and date. "}I can't check live codes.`
                      : `No codes are stored for ${game.name} yet.`, links:[link("Open codes", "#/codes" + (game ? "/"+game.id : ""))] };
   }
   if (/\b(tier|tiers|best|rank|ranking|meta)\b/.test(q)){
@@ -1046,22 +1327,22 @@ function answer(question){
     return { text:"I only have demonstration rankings with placeholder entries, so I can't tell you what is actually best.",
              links: lists.slice(0,3).map(t => link(`${gameName(t.game)} (demo)`, "#/tiers/"+t.id)) };
   }
-  if (/(launch|youtube|channel|video|release)/.test(q)) return { text:FAQS[2][1], links:[link("FAQ","#/faq")] };
+  if (/(launch|youtube|channel|video|release)/.test(q)) return { text:FAQS.find(f => f.id === "launch").short, links:[link("FAQ","#/faq")] };
   if (/(safe|scam|password|robux|hack)/.test(q)){
     const g = GUIDES.find(x => x.category === "Safety");
-    if (g) return { text:g.body[0][1], links:[link(g.title, "#/guides/"+g.slug)] };
+    if (g) return { text:"Never share your password or verification codes, and turn on 2-Step Verification. Free Robux offers are scams.", links:[link(g.title, "#/guides/"+g.slug)] };
   }
   if (game){
     const guides = GUIDES.filter(g => g.game === game.id);
-    return { text: guides.length ? `Here is what's stored for ${game.name}. These are demo articles.` : `No guides are stored for ${game.name} yet.`,
+    return { text: guides.length ? `Here is what's stored for ${game.name}. Check the label on each article.` : `No guides are stored for ${game.name} yet.`,
              links:[...guides.map(g => link(g.title, "#/guides/"+g.slug)), link(game.name+" hub", "#/hubs/"+game.id)] };
   }
   // General matching: count how many meaningful words each entry contains.
   const words = (q.match(/[a-z0-9]+/g) || []).filter(w => w.length > 2 && !STOP.has(w));
   const score = text => { const t = text.toLowerCase(); return words.filter(w => t.includes(w)).length; };
-  const faq = FAQS.map(([fq,fa]) => ({ fa, s: score(fq)*2 + score(fa) })).sort((a,b) => b.s-a.s)[0];
+  const best = FAQS.map(f => ({ fa:f.short, s: score(f.q)*3 + score(f.short) })).sort((a,b) => b.s-a.s)[0];
   const hits = INDEX.filter(i => i.type !== "FAQ").map(i => ({ i, s: score(i.title)*2 + score(i.text) })).filter(x => x.s).sort((a,b) => b.s-a.s);
-  if (faq && faq.s >= 2 && (!hits.length || faq.s >= hits[0].s)) return { text:faq.fa, links:[link("FAQ","#/faq")] };
+  if (best && best.s >= 3) return { text:best.fa, links:[link("FAQ","#/faq")] };
   if (hits.length) return { text:"This is the closest match I found on the site:", links:hits.slice(0,3).map(x => link(x.i.title, x.i.url)) };
   return { text:"I don't have an answer for that. I only know what is written on this site. Try a game name, \"codes\" or \"launch\".", links:[] };
 }
@@ -1342,6 +1623,12 @@ document.addEventListener("click", e => {
     $$(`[data-fav="${slug}"]`).forEach(b => b.setAttribute("aria-pressed", on));
     if (guideState.saved || guideState.sort === "saved") renderGuides();
     toast(on ? "Added to favorites" : "Removed from favorites");
+  }
+  if (t.dataset.jump){
+    const target = document.getElementById(t.dataset.jump);
+    const heading = target.matches("h2") ? target : target.querySelector("h2");
+    heading.focus({ preventScroll:true });
+    target.scrollIntoView({ behavior: isCalm() ? "auto" : "smooth" });
   }
   if (t.dataset.copy) copyText(t.dataset.copy, t.dataset.msg || `Copied ${t.dataset.copy} (sample code)`);
   if (t.hasAttribute("data-youtube")) openYouTube();
